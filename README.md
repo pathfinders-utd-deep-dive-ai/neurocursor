@@ -1,6 +1,6 @@
 # NeuroCursor: Securing Identity Through Every Movement
 
-**NeuroCursor** is a desktop behavioral-biometric research prototype that uses cursor movement dynamics to continuously verify an enrolled user's identity. By presenting randomized point-and-click tasks, recording fine-grained mouse kinematics, extracting spatial-temporal feature vectors, and scoring probability against background user baselines, NeuroCursor demonstrates real-time continuous behavioral authentication.
+**NeuroCursor** is a behavioral-biometric research prototype that tests whether a short, randomized point-and-click challenge can help confirm an enrolled user's identity. It records mouse movements, turns them into motion features, and scores them against that user's profile. The paper presents it only as a supplemental second-factor check, not as a replacement for a password.
 
 ---
 
@@ -10,10 +10,10 @@
 
 ## 👥 Project Team & Contributions
 
-* **Shaurya Saxena**: Primary research paper author, lead presentation developer, mathematical feature design, and model architecture.
-* **Hamid Abdul Mossa**: Full-stack pipeline development (Backend, ML model integration, and frontend interface).
-* **Shreehan Aalok Pathak**: Frontend design, interface integration, and model development.
-* **Chetan Gangireddy**: Early model architecture development, research contributions, and feature ideation.
+* **Shaurya Saxena**: Lead and corresponding author; research outline, supplemental two-factor framing, mathematical feature design, experimental evaluation, formal analysis, and presentation development.
+* **Hamid Abdu Mossa**: Original project concept; lead on the model architecture and end-to-end software system, including backend and frontend development and ML pipeline integration; contributions to experimental analysis.
+* **Shreehan Aalok Pathak**: Frontend design and development, model-to-interface integration, and support for model development.
+* **Chetan Gangireddy**: Early model-architecture exploration, background research, candidate feature ideas, and support for data loading and ingestion.
 
 > 📝 **Note on Collaboration & Git Commit History** > Much of the development was conducted interactively using VS Code Live Share. As a result, git commit histories across different branches and user profiles may not strictly reflect individual line-by-line contributions or real effort distribution.
 
@@ -237,6 +237,8 @@ python3 test.py
 
 ## 📊 Experimental Results
 
+> **Note:** The table below comes from the interactive demo model on this branch, not from the paper. The paper's evaluation is on the [`shaurya` branch](https://github.com/pathfinders-utd-deep-dive-ai/neurocursor/tree/shaurya): a mean FAR of 0.63% and a mean FRR of 35.89% across 30 session-separated splits.
+
 The held-out evaluation yields the following error metrics:
 
 | Evaluation Granularity | False Acceptance Rate (FAR) | False Rejection Rate (FRR) |
@@ -256,7 +258,7 @@ The evaluation metrics demonstrate an ultra-conservative decision threshold. Whi
 * **Conservative Decision Thresholds:** High FRR requires additional threshold tuning.
 * **Windowing Constraint:** Fixed 128-sample chunks result in partial chunk discarding for short trajectories.
 * **Credentials Storage:** Credentials are currently stored in unencrypted local JSON files for prototype convenience.
-* **Authentication Scope:** Behavioral biometrics should serve as a continuous multi-factor authentication (MFA) signal rather than a standalone login credential.
+* **Authentication Scope:** Behavioral biometrics should serve as a supplemental multi-factor authentication (MFA) signal rather than a standalone login credential.
 
 ---
 
@@ -272,4 +274,4 @@ The evaluation metrics demonstrate an ultra-conservative decision threshold. Whi
 
 ## 🏫 Institutional Context
 
-**NeuroCursor** was developed through the 2026 Summer Deep Dive AI Program at **The University of Texas at Dallas (UTD)**.
+**NeuroCursor** was developed through the 2026 Deep-Dive AI/ML Summer Research Internship at **The University of Texas at Dallas (UTD)**.
