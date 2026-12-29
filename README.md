@@ -1,6 +1,6 @@
 # NeuroCursor: Securing Identity Through Every Movement
 
-**NeuroCursor** is a desktop behavioral-biometric research prototype that uses cursor movement dynamics to continuously verify an enrolled user's identity. By presenting randomized point-and-click tasks, recording fine-grained mouse kinematics, extracting spatial-temporal feature vectors, and scoring probability against background user baselines, NeuroCursor demonstrates real-time continuous behavioral authentication.
+**NeuroCursor** is a behavioral-biometric research prototype that tests whether a short, randomized point-and-click challenge can help confirm an enrolled user's identity. It records mouse movements, turns them into motion features, and scores them against that user's profile. The paper presents it only as a supplemental second-factor check, not as a replacement for a password.
 
 ---
 
@@ -10,10 +10,10 @@
 
 ## 👥 Project Team & Contributions
 
-* **Shaurya Saxena**: Primary research paper author, lead presentation developer, mathematical feature design, and model architecture.
-* **Hamid Abdul Mossa**: Full-stack pipeline development (Backend, ML model integration, and frontend interface).
-* **Shreehan Aalok Pathak**: Frontend design, interface integration, and model development.
-* **Chetan Gangireddy**: Early model architecture development, research contributions, and feature ideation.
+* **Shaurya Saxena**: Lead and corresponding author; research outline, supplemental two-factor framing, mathematical feature design, experimental evaluation, formal analysis, and presentation development.
+* **Hamid Abdu Mossa**: Original project concept; lead on the model architecture and end-to-end software system, including backend and frontend development and ML pipeline integration; contributions to experimental analysis.
+* **Shreehan Aalok Pathak**: Frontend design and development, model-to-interface integration, and support for model development.
+* **Chetan Gangireddy**: Early model-architecture exploration, background research, candidate feature ideas, and support for data loading and ingestion.
 
 > 📝 **Note on Collaboration & Git Commit History** > Much of the development was conducted interactively using VS Code Live Share. As a result, git commit histories across different branches and user profiles may not strictly reflect individual line-by-line contributions or real effort distribution.
 
@@ -265,6 +265,9 @@ only.
 | **30-split mean (primary)** | 96.05% | 82.82% | 98.78% | 0.63% | 35.89% | 1.49% |
 | **Paper CNN–GRU, seed 42** | 89.23% | 80.34% | 96.13% | 8.31% | 30.00% | 7.56% |
 
+On the same seed-42 split, the GRU-only baseline had a lower EER (4.01%) than the
+CNN–GRU (7.56%), so the hypothesis that the hybrid would win was rejected.
+
 The ordinary accuracy is inflated by the 9:1 impostor-to-genuine decision
 ratio, so balanced accuracy, FAR, FRR, ROC-AUC, and EER must be read alongside
 it. Across the 30 fixed splits, macro FAR ranged from 0.00% to 2.14% and macro
@@ -288,7 +291,7 @@ CSV tables, machine-readable results, and checksums.
 * **Conservative Decision Thresholds:** High FRR requires additional threshold tuning.
 * **Windowing Constraint:** Fixed 128-sample chunks result in partial chunk discarding for short trajectories.
 * **Credentials Storage:** Credentials are currently stored in unencrypted local JSON files for prototype convenience.
-* **Authentication Scope:** Behavioral biometrics should serve as a continuous multi-factor authentication (MFA) signal rather than a standalone login credential.
+* **Authentication Scope:** Behavioral biometrics should serve as a supplemental multi-factor authentication (MFA) signal rather than a standalone login credential.
 
 ---
 
@@ -304,4 +307,4 @@ CSV tables, machine-readable results, and checksums.
 
 ## 🏫 Institutional Context
 
-**NeuroCursor** was developed through the 2026 Summer Deep Dive AI Program at **The University of Texas at Dallas (UTD)**.
+**NeuroCursor** was developed through the 2026 Deep-Dive AI/ML Summer Research Internship at **The University of Texas at Dallas (UTD)**.
